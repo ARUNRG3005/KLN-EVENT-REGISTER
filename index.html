@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KLN College of Engineering - Event Registration</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #e3e7e5;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #002b5e;
+      color: white;
+      padding: 20px 10px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    header img {
+      width: 90px;
+      margin-bottom: 10px;
+    }
+    nav {
+      background-color: #04315a;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 10px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav a {
+      color: white;
+      padding: 12px 20px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    nav a:hover {
+      background-color: #025694;
+      border-radius: 4px;
+      transform: scale(1.05);
+    }
+    .container {
+      padding: 30px 20px;
+    }
+    h2 {
+      text-align: center;
+      color: #002b5e;
+      margin-bottom: 25px;
+    }
+    form {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+      transition: transform 0.4s ease;
+    }
+    form:hover {
+      transform: translateY(-4px);
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #333;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: border 0.3s, box-shadow 0.3s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #025694;
+      box-shadow: 0 0 5px rgba(2, 86, 148, 0.4);
+      outline: none;
+    }
+    button {
+      background-color: #025694;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+    button:hover {
+      background-color: #01456f;
+      transform: scale(1.03);
+    }
+    footer {
+      background-color: #002b5e;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.5rem;
+      }
+      nav a {
+        padding: 10px;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="KLN-LOGO.png" alt="KLN College Logo" />
+    <h1>KLN College of Engineering</h1>
+    <p>INFORMATION TECHNOLOGY</p>
+  </header>
+
+  <nav>
+    <a href="https://klnce.edu/Default.aspx">Home</a>
+    <a href="https://klnce.edu/AboutUs/Overview.aspx">About</a>
+    <a href="https://klnce.edu/Default.aspx">Events</a>
+    <a href="#register">Register</a>
+    <a href="https://klnce.edu/General/ContactUs.aspx">Contact</a>
+  </nav>
+
+  <div class="container" id="register">
+    <h2>Register for Upcoming Event</h2>
+    <form id="registrationForm">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required />
+
+      <label for="dept">Department</label>
+      <select id="department" name="entry.2038590195" required>
+  <option value="">Choose</option>
+  <option value="IT">IT</option>
+  <option value="CSE">CSE</option>
+  <option value="ECE">ECE</option>
+  <option value="MECH">MECH</option>
+  <option value="EEE">EEE</option>
+</select>
+
+
+      <label for="event">Select Event</label>
+      <select id="event" name="entry.539590841" required>
+  <option value="">Choose</option>
+  <option value="Coding Contest">Coding Contest</option>
+  <option value="Robotics Challenge">Robotics Challenge</option>
+  <option value="Tech Quiz">Tech Quiz</option>
+  <option value="Paper Presentation">Paper Presentation</option>
+</select>
+
+
+      <label for="message">Additional Comments</label>
+      <textarea id="message" name="message" rows="4" placeholder="Any questions or suggestions?"></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 KLN College of Engineering. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+  const FORM_ACTION = "https://docs.google.com/forms/u/0/d/e/1FAIpQLSc1xX_MHexywpSV3kfiI766dRNh93HdeOWbrzJWdQ1siKOB_g/formResponse";// replace YOUR_FORM_ID
+
+  const ENTRY_NAME  = "entry.287233056";
+  const ENTRY_EMAIL = "entry.1085380770";
+  const ENTRY_DEPT  = "entry.2038590195";
+  const ENTRY_EVENT = "entry.539590841";
+  const ENTRY_MSG   = "entry.359799394";
+
+  document.getElementById("registrationForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const formBody = new URLSearchParams();
+    formBody.append(ENTRY_NAME, document.getElementById("name").value);
+    formBody.append(ENTRY_EMAIL, document.getElementById("email").value);
+    formBody.append(ENTRY_DEPT, document.getElementById("dept").value);
+    formBody.append(ENTRY_EVENT, document.getElementById("event").value);
+    formBody.append(ENTRY_MSG, document.getElementById("message").value);
+
+    fetch(FORM_ACTION, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: formBody.toString()
+    })
+    .then(() => {
+      alert("✅ Thank you – your response was submitted!");
+      document.getElementById("registrationForm").reset();
+    })
+    .catch(err => alert("⚠️ Submission failed: " + err.message));
+  });
+</script>
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
